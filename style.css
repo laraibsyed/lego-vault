@@ -591,6 +591,97 @@ input:focus, select:focus, textarea:focus {
 
 .delete-btn:hover { text-decoration: underline; }
 
-/* Scrollbars */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 10px; }
+/* -------------------------------------------------------------------------- */
+/* Responsive Design (Mobile & Tablet)                                         */
+/* -------------------------------------------------------------------------- */
+
+.mobile-only { display: none; }
+
+@media (max-width: 768px) {
+    .mobile-only { display: flex; }
+    
+    .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        height: 100vh;
+        width: 80%;
+        max-width: 300px;
+        transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 2000;
+        border-right: 2px solid var(--accent-pink);
+    }
+
+    .sidebar.open {
+        left: 0;
+        box-shadow: 20px 0 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .close-sidebar {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-size: 2rem;
+        cursor: pointer;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+    }
+
+    .menu-toggle {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        color: white;
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    .content-area {
+        padding: 1.5rem;
+    }
+
+    .view-header h2 {
+        font-size: 1.75rem;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .stat-card {
+        padding: 1.5rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        max-width: 100%;
+        border-left: none;
+        border-top: 2px solid var(--accent-pink);
+    }
+
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+        z-index: 1500;
+        transition: opacity 0.3s;
+    }
+
+    .overlay.hidden { display: none; }
+}

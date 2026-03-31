@@ -12,7 +12,9 @@
 <body class="laraib-edition">
     <div class="app-container">
         <!-- Sidebar Navigation -->
-        <aside class="sidebar">
+        <div id="mobile-overlay" class="overlay hidden"></div>
+        <aside class="sidebar" id="sidebar">
+            <button class="close-sidebar mobile-only" id="close-sidebar">&times;</button>
             <div class="sidebar-header">
                 <div class="logo">🧱</div>
                 <h1>LEGO Vault</h1>
@@ -45,7 +47,10 @@
         <!-- Main Content Area -->
         <main class="content-area">
             <header class="view-header">
-                <h2 id="current-view-title">Dashboard</h2>
+                <div class="header-left">
+                    <button class="menu-toggle mobile-only" id="menu-toggle">☰</button>
+                    <h2 id="current-view-title">Dashboard</h2>
+                </div>
                 <div class="action-bar" id="view-actions">
                     <!-- Actions will be injected here dynamically -->
                 </div>

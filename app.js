@@ -16,6 +16,7 @@ class App {
         this.registerNav();
         this.registerSettings();
         this.registerThemeToggle();
+        this.registerMobileMenu();
         this.render(); // Ensure dashboard loads immediately
         this.updateConnectionStatus();
 
@@ -42,11 +43,35 @@ class App {
         btn.innerText = this.theme === 'dark' ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode';
     }
 
+    registerMobileMenu() {
+        const toggle = document.getElementById('menu-toggle');
+        const close = document.getElementById('close-sidebar');
+        const overlay = document.getElementById('mobile-overlay');
+        const sidebar = document.getElementById('sidebar');
+
+        if (toggle) toggle.onclick = () => this.toggleSidebar(true);
+        if (close) close.onclick = () => this.toggleSidebar(false);
+        if (overlay) overlay.onclick = () => this.toggleSidebar(false);
+    }
+
+    toggleSidebar(open) {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('mobile-overlay');
+        if (open) {
+            sidebar.classList.add('open');
+            overlay.classList.remove('hidden');
+        } else {
+            sidebar.classList.remove('open');
+            overlay.classList.add('hidden');
+        }
+    }
+
     registerNav() {
         document.querySelectorAll('.nav-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 const view = btn.dataset.view;
                 this.navigate(view);
+                this.toggleSidebar(false); // Close sidebar on mobile after selection
             });
         });
     }
