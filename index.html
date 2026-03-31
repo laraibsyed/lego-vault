@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGO Vault: Laraib Edition 🧱💖🤖</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="laraib-edition">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">🧱</div>
+                <h1>LEGO Vault</h1>
+                <span class="edition-badge">Laraib Edition</span>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-view="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </button>
+                <button class="nav-btn" data-view="collection">
+                    <span class="icon">🧱</span> My Collection
+                </button>
+                <button class="nav-btn" data-view="wishlist">
+                    <span class="icon">💖</span> Wishlist
+                </button>
+                <button class="nav-btn" data-view="ai">
+                    <span class="icon">🤖</span> AI Assistant
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="secondary-btn" id="theme-toggle">🌙 Switch to Light Mode</button>
+                <button class="secondary-btn" id="settings-trigger">⚙️ Settings</button>
+                <div class="connection-status">
+                    <div class="status-dot" id="api-status-dot"></div>
+                    <span id="api-status-text">Cloud Offline</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <header class="view-header">
+                <h2 id="current-view-title">Dashboard</h2>
+                <div class="action-bar" id="view-actions">
+                    <!-- Actions will be injected here dynamically -->
+                </div>
+            </header>
+            
+            <section id="view-content" class="view-content">
+                <!-- Dynamically Rendered Content -->
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-container" class="modal-overlay hidden">
+        <div class="modal-content glass">
+            <button class="close-modal">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="ai.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
